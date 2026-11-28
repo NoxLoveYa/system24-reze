@@ -284,32 +284,31 @@ body {
     --background-mod-normal: var(--frost-btn-hover);
     --background-mod-strong: var(--frost-btn-active);
 }
-/* status (online / idle / dnd / offline / streaming): ring around the avatar instead of the corner chip */
+/* status (online / idle / dnd / offline / streaming): thin bar under the avatar instead of the corner chip */
 #app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy > g > rect)::after,
 #app-mount .container_pfDcF-:has(> .mask_PlwcO5 .status_PlwcO5)::after {
-    inset: 0 !important; /* ring drawn inside the avatar so it never gets clipped by panel edges */
+    inset: auto 0 -4px 0 !important;
     width: auto !important;
-    height: auto !important;
-    background: transparent !important;
-    border: 2px solid transparent !important;
-    box-sizing: border-box !important;
+    height: 2px !important;
+    border: none !important;
+    background: transparent;
     pointer-events: none;
 }
 #app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#45a366'])::after,
 #app-mount .container_pfDcF-:has(> .mask_PlwcO5 .status_PlwcO5[style='background-color: rgb(69, 163, 102);'])::after {
-    border-color: var(--online-2) !important;
+    background: var(--online-2) !important;
 }
 #app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#da3e44'])::after {
-    border-color: var(--dnd-2) !important;
+    background: var(--dnd-2) !important;
 }
 #app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#ffc04e'])::after {
-    border-color: var(--idle-2) !important;
+    background: var(--idle-2) !important;
 }
 #app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#84858d'])::after {
-    border-color: var(--offline-2) !important;
+    background: var(--offline-2) !important;
 }
 #app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#9147ff'])::after {
-    border-color: var(--streaming-2) !important;
+    background: var(--streaming-2) !important;
 }
 /* emoji / mention / command autocomplete above the input: darkened + blurred like the other floating panels.
    the input's own blur moves to a ::before layer: an element with backdrop-filter stops its children from blurring what's behind it */
