@@ -2,7 +2,7 @@
 
 My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, customised with:
 
-- a dimmed, animated wallpaper behind everything (12% over black): Miku under the stars, the same as my SpoTUI `miku_cozy` theme. The Reze wallpaper from `reze_cozy` is kept as a commented-out option
+- a dimmed, animated Reze wallpaper behind everything (12% over black, like my SpoTUI `reze_cozy` theme). The Miku wallpaper from `miku_cozy` is kept as a commented-out option
 - optional Windows Acrylic/Mica backdrop behind the window (off by default)
 - see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar, emoji list, friends page and Active Now
 - the same blurred wallpaper behind Settings and other modals
@@ -30,7 +30,7 @@ Then:
    cd system24-reze
    ```
 
-2. Run the setup script. It copies the theme into Vencord's themes folder, downloads the wallpaper clip and converts it to an animated WebP next to it (Miku by default; add `-Wallpaper all` to also build the Reze one):
+2. Run the setup script. It copies the theme into Vencord's themes folder, downloads the wallpaper clip and converts it to an animated WebP next to it (Reze by default; add `-Wallpaper all` to also build the Miku one):
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
@@ -48,7 +48,7 @@ Then:
 
 | Option | What it does |
 |---|---|
-| `-Wallpaper <name>` | `miku` (default), `reze`, or `all`. Builds `<name>-bg-anim.webp` in the themes folder |
+| `-Wallpaper <name>` | `reze` (default), `miku`, or `all`. Builds `<name>-bg-anim.webp` in the themes folder |
 | `-ThemesDir <path>` | Use another Vencord themes folder (default `%APPDATA%\Vencord\themes`, also used by Discord Canary/PTB) |
 | `-SkipWallpaper` | Only copy the theme file, for example after pulling an update |
 | `-Still` | Also save a still `<name>-bg.jpg`, for a lighter non-animated background |
@@ -64,8 +64,8 @@ Everything is in `system24-reze.theme.css`. Edit the copy in your themes folder 
 | Acrylic / Mica backdrop | `--mica-tint`: solid `rgb(0 0 0)` hides it, `rgb(0 0 0 / 0.75)` shows it darkened. Needs the steps in **Acrylic / Mica** below |
 | Blur strength | `--blur-amount` (`--panel-blur: off` removes it) |
 | Call tiles (people without video) | `--tile-colour-opacity` (their profile colour, default `0.18`) and `--tile-blur` (default `16px`), set in a `body { }` block |
-| Which wallpaper | `--background-image-url`: `miku-bg-anim.webp` is active, the `reze-bg-anim.webp` line above it is commented out. Swap the comment to switch (run the script with `-Wallpaper reze` first) |
-| Still instead of animated | `--background-image-url: url('vencord:///themes/miku-bg.jpg')` after running the script with `-Still` |
+| Which wallpaper | `--background-image-url`: `reze-bg-anim.webp` is active, the `miku-bg-anim.webp` line below it is commented out. Swap the comment to switch (run the script with `-Wallpaper miku` first) |
+| Still instead of animated | `--background-image-url: url('vencord:///themes/reze-bg.jpg')` after running the script with `-Still` |
 | Hover highlight on panels | `--border-hover`: raise the `0%` in the `color-mix` to bring the accent back |
 | Font | `--font` and `--code-font` |
 | Status bar thickness | the `height: 2px` in the status bar rule |

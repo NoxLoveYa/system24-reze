@@ -2,14 +2,14 @@
 # Copies the theme into Vencord's themes folder and builds the animated wallpaper there.
 # Usage (from the repo folder):  powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 # Options:
-#   -Wallpaper <name>   miku (default, used by the theme), reze, or all
+#   -Wallpaper <name>   reze (default, used by the theme), miku, or all
 #   -ThemesDir <path>   Vencord themes folder (default: %APPDATA%\Vencord\themes)
 #   -SkipWallpaper      only copy the theme file
 #   -Still              also make a still JPG (<name>-bg.jpg) from the first frame
 
 param(
     [ValidateSet("miku", "reze", "all")]
-    [string]$Wallpaper = "miku",
+    [string]$Wallpaper = "reze",
     [string]$ThemesDir = "$env:APPDATA\Vencord\themes",
     [switch]$SkipWallpaper,
     [switch]$Still
