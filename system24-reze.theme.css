@@ -541,3 +541,31 @@ body {
 #app-mount .guilds_pog62O :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) {
     border-color: rgb(0 0 0) !important;
 }
+/* "You're viewing older messages / Jump to present" bar (and the round jump arrow): frosted like the hover bar,
+   button as an outlined accent chip like the unread badges */
+#app-mount .bottomBar_j9Vvzj {
+    background: rgb(0 0 0 / 0.55) !important;
+    backdrop-filter: blur(var(--blur-amount)) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+}
+#app-mount .bottomBar_j9Vvzj::before {
+    display: none !important;
+}
+#app-mount .jumpToPresentBar_j9Vvzj :is(button, [role="button"]) {
+    background: transparent !important;
+    color: var(--accent-1) !important;
+    box-shadow: inset 0 0 0 1px var(--accent-2) !important;
+    border: none !important;
+}
+#app-mount .jumpToPresentBar_j9Vvzj :is(button, [role="button"]):hover {
+    background: color-mix(in oklch, var(--accent-2) 15%, transparent) !important;
+}
+#app-mount :is(.jumpToPresentButton_j9Vvzj, .jumpToPresentSpinner_j9Vvzj) {
+    background: rgb(0 0 0 / 0.55) !important;
+    backdrop-filter: blur(var(--blur-amount));
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+#app-mount .jumpToPresentButton_j9Vvzj:hover {
+    background: rgb(0 0 0 / 0.7) !important;
+}
