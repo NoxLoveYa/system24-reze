@@ -180,7 +180,7 @@ body {
     [role="button"], [role="switch"], [class*="pill" i], [class*="badge" i], [class*="icon" i], [class*="avatar" i],
     [class*="childWrapper" i], [class*="folder" i], [class*="unread" i], [class*="mask" i], [class*="status" i],
     [class*="nameplate" i], [class*="banner" i], [class*="progress" i], [class*="slider" i], [class*="tooltip" i],
-    [class*="selected" i], [class*="autocomplete" i], .autocomplete_rg6La1 *
+    [class*="selected" i], [class*="autocomplete" i], .autocomplete_rg6La1 *, [class*="sprite" i]
 ) {
     background-color: transparent !important;
 }
