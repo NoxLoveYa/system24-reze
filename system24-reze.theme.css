@@ -454,3 +454,10 @@ body {
     --background-mod-subtle: var(--frost-card);
     --background-mod-normal: var(--frost-card-hover);
 }
+/* emoji / sticker / GIF picker category headers ("Frequently Used", server names): frosted strip with a hairline, not a grey band.
+   still a bit dark + blurred so emojis scrolling under the sticky header stay hidden */
+#app-mount :is(.sectionContainer_-SUGNi, .categoryHeader_3dKq9h) {
+    background: rgb(0 0 0 / 0.35) !important;
+    backdrop-filter: blur(var(--blur-amount)) !important;
+    box-shadow: inset 0 -1px 0 var(--border-light);
+}
