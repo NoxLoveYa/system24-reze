@@ -494,14 +494,3 @@ body {
     background-color: rgb(0 0 0 / 0.6) !important;
     backdrop-filter: blur(var(--blur-amount));
 }
-
-/* call tiles of people without video: keep the user's profile colour, darkened like glass over the black theme.
-   an inset shadow paints over the tile's own colour but under the avatar, so nothing else changes */
-#app-mount .wrapper_7NOr2f .videoWrapper_7NOr2f {
-    background: transparent !important;
-}
-#app-mount .wrapper_7NOr2f div[style*="background"] {
-    box-shadow:
-        inset 0 0 0 9999px rgb(0 0 0 / var(--tile-shade, 0.6)),
-        inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
-}
