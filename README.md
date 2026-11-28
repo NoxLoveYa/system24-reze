@@ -62,6 +62,7 @@ Everything is in `system24-reze.theme.css`. Edit the copy in your themes folder 
 | Wallpaper strength | `--wallpaper-opacity` (main window) and the `rgb(0 0 0 / 0.85)` layer in the modal rule (Settings and dialogs) |
 | Acrylic / Mica backdrop | `--mica-tint`: solid `rgb(0 0 0)` hides it, `rgb(0 0 0 / 0.75)` shows it darkened. Needs the steps in **Acrylic / Mica** below |
 | Blur strength | `--blur-amount` (`--panel-blur: off` removes it) |
+| Call tiles (people without video) | `--tile-colour-opacity` (their profile colour, default `0.18`) and `--tile-blur` (default `16px`), set in a `body { }` block |
 | Still instead of animated | `--background-image-url: url('vencord:///themes/reze-bg.jpg')` after running the script with `-Still` |
 | Hover highlight on panels | `--border-hover`: raise the `0%` in the `color-mix` to bring the accent back |
 | Font | `--font` and `--code-font` |
