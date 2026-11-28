@@ -5,7 +5,7 @@ My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, 
 - a dimmed, animated Reze wallpaper behind everything (15% over black, like my SpoTUI `reze_cozy` theme)
 - see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar and emoji list
 - the same blurred wallpaper behind Settings and other modals
-- status shown as a ring around the avatar instead of a corner chip
+- status shown as a thin bar under the avatar instead of a corner chip
 - ease-out curves on every theme transition
 - a green accent (`#619643`) with no colour change when you hover a panel
 - JetBrains Mono Nerd Font
@@ -63,7 +63,7 @@ Everything is in `system24-reze.theme.css`. Edit the copy in your themes folder 
 | Still instead of animated | `--background-image-url: url('vencord:///themes/reze-bg.jpg')` after running the script with `-Still` |
 | Hover highlight on panels | `--border-hover`: raise the `0%` in the `color-mix` to bring the accent back |
 | Font | `--font` and `--code-font` |
-| Status ring thickness | the `border: 2px` in the status ring rule |
+| Status bar thickness | the `height: 2px` in the status bar rule |
 
 ## Notes
 
