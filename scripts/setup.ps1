@@ -20,7 +20,13 @@ $repo = Split-Path -Parent $PSScriptRoot
 
 # name -> source clip and output size. Neither clip is stored in this repo: they're downloaded on each computer.
 $sources = @{
-    miku = @{ Url = "https://moewalls.com/wp-content/uploads/preview/2026/miku-lakeside-stars-preview.webm"; Ext = "webm"; Scale = "1280:720" }  # source is 720p
+    # Miku: the full 4K/60fps original from moewalls (31 s, ~150 MB download). Fallback: their 720p preview (15 s).
+    miku = @{
+        Url = "https://go.moewalls.com/download.php?video=S2W2vu%2FU0DeKFp4UEOZI58g8P4%2Ffr03ObNf6IoAImImgYSmgVDz6uXezWXQ%3D"
+        Referer = "https://moewalls.com/anime/miku-lakeside-stars-live-wallpaper/"
+        Ext = "mp4"; Scale = "1920:1080"
+        Fallback = @{ Url = "https://moewalls.com/wp-content/uploads/preview/2026/miku-lakeside-stars-preview.webm"; Ext = "webm"; Scale = "1280:720" }
+    }
     reze = @{ Url = "https://media.wallpaperengine.space/wallpapers/v1/reze-under-cherry-blossoms-chainsaw-man.mp4"; Ext = "mp4"; Scale = "1920:1080" }
 }
 
@@ -46,7 +52,19 @@ foreach ($name in $names) {
     try {
         $clip = Join-Path $tmp "$name.$($src.Ext)"
         Write-Host "Downloading the $name clip..."
-        Invoke-WebRequest $src.Url -OutFile $clip -UseBasicParsing -UserAgent "Mozilla/5.0"
+        $headers = @{}
+        if ($src.Referer) { $headers.Referer = $src.Referer }
+        try {
+            Invoke-WebRequest $src.Url -OutFile $clip -UseBasicParsing -UserAgent "Mozilla/5.0" -Headers $headers
+            if ((Get-Item $clip).Length -lt 1MB) { throw "download too small" }
+        }
+        catch {
+            if (-not $src.Fallback) { throw }
+            Write-Host "Full-quality download failed ($($_.Exception.Message)); using the smaller preview clip instead."
+            $src = $src.Fallback
+            $clip = Join-Path $tmp "$name.$($src.Ext)"
+            Invoke-WebRequest $src.Url -OutFile $clip -UseBasicParsing -UserAgent "Mozilla/5.0"
+        }
 
         $webp = Join-Path $ThemesDir "$name-bg-anim.webp"
         Write-Host "Converting to an animated WebP at $($src.Scale) (takes a few minutes)..."

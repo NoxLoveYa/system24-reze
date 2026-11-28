@@ -84,7 +84,7 @@ With window transparency on, the window can't be resized by dragging its edges, 
 
 - **The wallpapers aren't in this repo.** The script downloads the preview clips on each computer: Miku from moewalls.com, Reze (art by Vale茶花) from wallpaperengine.space. If a link stops working, put any animated WebP or image in the themes folder under the same name, or change `--background-image-url`.
 - **Discord class names change.** Several fixes target Discord's own classes (for example `.searchBar_i16Ad0`). After a big Discord update, some of them may stop working and need new names.
-- **Performance:** the wallpaper is an animated WebP at 24 fps: Miku is 1280×720 (its source is 720p, about 9 MB), Reze 1920×1080 (about 27 MB). Discord decodes it on the CPU and redraws the blurred panels every frame. If Discord feels slow, use the still image, set `--panel-blur: off`, or lower the `Scale` values in `scripts/setup.ps1`.
+- **Performance:** the wallpaper is an animated WebP at 24 fps: Miku is 1920×1080 and 31 s (about 38 MB, built from the 4K original; the script falls back to the 720p preview if that download fails), Reze 1920×1080 (about 27 MB). Discord decodes it on the CPU and redraws the blurred panels every frame. If Discord feels slow, use the still image, set `--panel-blur: off`, or lower the `Scale` values in `scripts/setup.ps1`.
 
 ## Credits
 
