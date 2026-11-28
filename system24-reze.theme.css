@@ -569,3 +569,13 @@ body {
 #app-mount .jumpToPresentButton_j9Vvzj:hover {
     background: rgb(0 0 0 / 0.7) !important;
 }
+/* secondary buttons everywhere ("Find or start a conversation", Wave, Watch Stream, dialog buttons...): see-through grey instead of solid --bg-2.
+   set on every theme-class element too: Discord repeats .theme-dark on inner containers, which re-declare the solid grey closer to the buttons */
+#app-mount, #app-mount :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight), #app-mount [class*="secondary_"] {
+    --control-secondary-background-default: oklch(54% 0 0 / 0.1) !important;
+    --control-secondary-background-hover: oklch(54% 0 0 / 0.2) !important;
+    --control-secondary-background-active: oklch(54% 0 0 / 0.3) !important;
+    --redesign-button-secondary-background: oklch(54% 0 0 / 0.1) !important;
+    --redesign-button-secondary-hover-background: oklch(54% 0 0 / 0.2) !important;
+    --redesign-button-secondary-pressed-background: oklch(54% 0 0 / 0.3) !important;
+}
