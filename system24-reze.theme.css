@@ -51,7 +51,8 @@ body {
 
     /* background image options */
     --background-image: on; /* off: no background image, on: enable background image (must set url variable below) */
-    --background-image-url: url('vencord:///themes/reze-bg-anim.webp'); /* url of the background image */
+    /* --background-image-url: url('vencord:///themes/reze-bg-anim.webp'); */ /* Reze (scripts/setup.ps1 -Wallpaper reze) */
+    --background-image-url: url('vencord:///themes/miku-bg-anim.webp'); /* Miku lakeside stars, same as SpoTUI miku_cozy (scripts/setup.ps1) */
 
     /* transparency/blur options */
     /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */

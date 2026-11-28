@@ -2,11 +2,14 @@
 # Copies the theme into Vencord's themes folder and builds the animated wallpaper there.
 # Usage (from the repo folder):  powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 # Options:
+#   -Wallpaper <name>   miku (default, used by the theme), reze, or all
 #   -ThemesDir <path>   Vencord themes folder (default: %APPDATA%\Vencord\themes)
 #   -SkipWallpaper      only copy the theme file
-#   -Still              also make a still JPG (reze-bg.jpg) from the first frame
+#   -Still              also make a still JPG (<name>-bg.jpg) from the first frame
 
 param(
+    [ValidateSet("miku", "reze", "all")]
+    [string]$Wallpaper = "miku",
     [string]$ThemesDir = "$env:APPDATA\Vencord\themes",
     [switch]$SkipWallpaper,
     [switch]$Still
@@ -14,7 +17,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
-$videoUrl = "https://media.wallpaperengine.space/wallpapers/v1/reze-under-cherry-blossoms-chainsaw-man.mp4"
+
+# name -> source clip and output size. Neither clip is stored in this repo: they're downloaded on each computer.
+$sources = @{
+    miku = @{ Url = "https://moewalls.com/wp-content/uploads/preview/2026/miku-lakeside-stars-preview.webm"; Ext = "webm"; Scale = "1280:720" }  # source is 720p
+    reze = @{ Url = "https://media.wallpaperengine.space/wallpapers/v1/reze-under-cherry-blossoms-chainsaw-man.mp4"; Ext = "mp4"; Scale = "1920:1080" }
+}
 
 if (-not (Test-Path $ThemesDir)) {
     throw "Vencord themes folder not found: $ThemesDir. Install Vencord first, or pass -ThemesDir."
@@ -29,29 +37,34 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
     throw "ffmpeg is not on PATH. Install it (winget install Gyan.FFmpeg), open a new terminal, and run this again."
 }
 
-$tmp = Join-Path ([IO.Path]::GetTempPath()) "system24-reze-$([guid]::NewGuid().ToString('N'))"
-New-Item -ItemType Directory -Path $tmp | Out-Null
-try {
-    $mp4 = Join-Path $tmp "reze.mp4"
-    Write-Host "Downloading wallpaper clip..."
-    Invoke-WebRequest $videoUrl -OutFile $mp4 -UseBasicParsing
+$names = if ($Wallpaper -eq "all") { @("miku", "reze") } else { @($Wallpaper) }
 
-    $webp = Join-Path $ThemesDir "reze-bg-anim.webp"
-    Write-Host "Converting to a 1080p animated WebP (takes a few minutes)..."
-    & ffmpeg -hide_banner -loglevel error -y -i $mp4 -vf "fps=24,scale=1920:1080:flags=lanczos" -an `
-        -c:v libwebp_anim -lossless 0 -q:v 60 -compression_level 4 -loop 0 $webp
-    if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $webp" }
-    Write-Host ("Wallpaper saved: {0} ({1:N1} MB)" -f $webp, ((Get-Item $webp).Length / 1MB))
+foreach ($name in $names) {
+    $src = $sources[$name]
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) "system24-reze-$([guid]::NewGuid().ToString('N'))"
+    New-Item -ItemType Directory -Path $tmp | Out-Null
+    try {
+        $clip = Join-Path $tmp "$name.$($src.Ext)"
+        Write-Host "Downloading the $name clip..."
+        Invoke-WebRequest $src.Url -OutFile $clip -UseBasicParsing -UserAgent "Mozilla/5.0"
 
-    if ($Still) {
-        $jpg = Join-Path $ThemesDir "reze-bg.jpg"
-        & ffmpeg -hide_banner -loglevel error -y -i $mp4 -frames:v 1 -q:v 3 $jpg
-        if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $jpg" }
-        Write-Host "Still saved: $jpg"
+        $webp = Join-Path $ThemesDir "$name-bg-anim.webp"
+        Write-Host "Converting to an animated WebP at $($src.Scale) (takes a few minutes)..."
+        & ffmpeg -hide_banner -loglevel error -y -i $clip -vf "fps=24,scale=$($src.Scale):flags=lanczos" -an `
+            -c:v libwebp_anim -lossless 0 -q:v 60 -compression_level 4 -loop 0 $webp
+        if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $webp" }
+        Write-Host ("Wallpaper saved: {0} ({1:N1} MB)" -f $webp, ((Get-Item $webp).Length / 1MB))
+
+        if ($Still) {
+            $jpg = Join-Path $ThemesDir "$name-bg.jpg"
+            & ffmpeg -hide_banner -loglevel error -y -i $clip -frames:v 1 -q:v 3 $jpg
+            if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $jpg" }
+            Write-Host "Still saved: $jpg"
+        }
     }
-}
-finally {
-    Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    finally {
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
 
 Write-Host ""

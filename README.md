@@ -2,7 +2,7 @@
 
 My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, customised with:
 
-- a dimmed, animated Reze wallpaper behind everything (12% over black, close to my SpoTUI `reze_cozy` theme)
+- a dimmed, animated wallpaper behind everything (12% over black): Miku under the stars, the same as my SpoTUI `miku_cozy` theme. The Reze wallpaper from `reze_cozy` is kept as a commented-out option
 - optional Windows Acrylic/Mica backdrop behind the window (off by default)
 - see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar, emoji list, friends page and Active Now
 - the same blurred wallpaper behind Settings and other modals
@@ -30,7 +30,7 @@ Then:
    cd system24-reze
    ```
 
-2. Run the setup script. It copies the theme into Vencord's themes folder, downloads the wallpaper clip and converts it to an animated WebP next to it:
+2. Run the setup script. It copies the theme into Vencord's themes folder, downloads the wallpaper clip and converts it to an animated WebP next to it (Miku by default; add `-Wallpaper all` to also build the Reze one):
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
@@ -48,9 +48,10 @@ Then:
 
 | Option | What it does |
 |---|---|
+| `-Wallpaper <name>` | `miku` (default), `reze`, or `all`. Builds `<name>-bg-anim.webp` in the themes folder |
 | `-ThemesDir <path>` | Use another Vencord themes folder (default `%APPDATA%\Vencord\themes`, also used by Discord Canary/PTB) |
 | `-SkipWallpaper` | Only copy the theme file, for example after pulling an update |
-| `-Still` | Also save a still `reze-bg.jpg`, for a lighter non-animated background |
+| `-Still` | Also save a still `<name>-bg.jpg`, for a lighter non-animated background |
 
 ## Customising
 
@@ -63,7 +64,8 @@ Everything is in `system24-reze.theme.css`. Edit the copy in your themes folder 
 | Acrylic / Mica backdrop | `--mica-tint`: solid `rgb(0 0 0)` hides it, `rgb(0 0 0 / 0.75)` shows it darkened. Needs the steps in **Acrylic / Mica** below |
 | Blur strength | `--blur-amount` (`--panel-blur: off` removes it) |
 | Call tiles (people without video) | `--tile-colour-opacity` (their profile colour, default `0.18`) and `--tile-blur` (default `16px`), set in a `body { }` block |
-| Still instead of animated | `--background-image-url: url('vencord:///themes/reze-bg.jpg')` after running the script with `-Still` |
+| Which wallpaper | `--background-image-url`: `miku-bg-anim.webp` is active, the `reze-bg-anim.webp` line above it is commented out. Swap the comment to switch (run the script with `-Wallpaper reze` first) |
+| Still instead of animated | `--background-image-url: url('vencord:///themes/miku-bg.jpg')` after running the script with `-Still` |
 | Hover highlight on panels | `--border-hover`: raise the `0%` in the `color-mix` to bring the accent back |
 | Font | `--font` and `--code-font` |
 | Status bar thickness | the `height: 2px` in the status bar rule |
@@ -80,11 +82,11 @@ With window transparency on, the window can't be resized by dragging its edges, 
 
 ## Notes
 
-- **The wallpaper isn't in this repo.** The artwork is by Vale茶花, and the script downloads the preview clip from wallpaperengine.space on each computer. If that link stops working, put any animated WebP or image in the themes folder as `reze-bg-anim.webp`, or change `--background-image-url`.
+- **The wallpapers aren't in this repo.** The script downloads the preview clips on each computer: Miku from moewalls.com, Reze (art by Vale茶花) from wallpaperengine.space. If a link stops working, put any animated WebP or image in the themes folder under the same name, or change `--background-image-url`.
 - **Discord class names change.** Several fixes target Discord's own classes (for example `.searchBar_i16Ad0`). After a big Discord update, some of them may stop working and need new names.
-- **Performance:** the animated wallpaper is a 1920×1080, 24 fps WebP (about 27 MB). Discord decodes it on the CPU and redraws the blurred panels every frame. If Discord feels slow, use the still image, set `--panel-blur: off`, or make a smaller loop by changing `scale=1920:1080` to `scale=960:-2` in `scripts/setup.ps1`.
+- **Performance:** the wallpaper is an animated WebP at 24 fps: Miku is 1280×720 (its source is 720p, about 9 MB), Reze 1920×1080 (about 27 MB). Discord decodes it on the CPU and redraws the blurred panels every frame. If Discord feels slow, use the still image, set `--panel-blur: off`, or lower the `Scale` values in `scripts/setup.ps1`.
 
 ## Credits
 
 - [system24](https://github.com/refact0r/system24) and [midnight](https://github.com/refact0r/midnight-discord) by refact0r
-- Wallpaper art: "Reze under cherry blossoms" by Vale茶花
+- Wallpapers: "Miku lakeside stars" (via moewalls.com), and "Reze under cherry blossoms" by Vale茶花
