@@ -476,3 +476,21 @@ body {
     backdrop-filter: blur(var(--blur-amount)) !important;
     box-shadow: none !important;
 }
+/* picker greys, round 3: tabs (GIFs / Stickers / Emoji), search box, list body and the sticky category header fade.
+   system24 maps these to solid greys (--bg-2/--bg-3); inside the picker they become faint see-through greys */
+#app-mount .contentWrapper_58b0l2 {
+    --background-mod-subtle: oklch(54% 0 0 / 0.06);
+    --background-mod-muted: oklch(54% 0 0 / 0.08);
+    --background-mod-normal: oklch(54% 0 0 / 0.12);
+    --background-mod-strong: oklch(54% 0 0 / 0.2);
+    --control-secondary-background-hover: oklch(54% 0 0 / 0.12);
+    --control-secondary-background-active: oklch(54% 0 0 / 0.2);
+    --input-background-default: oklch(54% 0 0 / 0.06);
+    --custom-emoji-picker-list-background: transparent;
+    --custom-emoji-picker-item-selected-background: oklch(54% 0 0 / 0.15);
+}
+/* sticky category header ("Frequently Used", server names): its fade layer was the grey band */
+#app-mount .contentWrapper_58b0l2 .header_jerwYp::before {
+    background-color: rgb(0 0 0 / 0.6) !important;
+    backdrop-filter: blur(var(--blur-amount));
+}
