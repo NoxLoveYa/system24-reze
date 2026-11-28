@@ -494,3 +494,32 @@ body {
     background-color: rgb(0 0 0 / 0.6) !important;
     backdrop-filter: blur(var(--blur-amount));
 }
+/* call tiles of people without video: each tile keeps the user's own colour (Discord's inline background on .background_SZIJT_),
+   but see-through, with a diagonal fade to dark and the panel blur behind it.
+   the inline colour is hidden on the layer itself (clipped to text it has none of) and repainted at 50% on a ::before
+   that inherits it, so the avatar inside stays fully opaque. worked out on the live page */
+#app-mount .wrapper_7NOr2f .tile_7NOr2f,
+#app-mount .wrapper_7NOr2f .content_7NOr2f {
+    background-color: transparent !important;
+}
+#app-mount .wrapper_7NOr2f .tile_7NOr2f {
+    backdrop-filter: blur(var(--blur-amount));
+}
+#app-mount .wrapper_7NOr2f .background_SZIJT_ {
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+}
+#app-mount .wrapper_7NOr2f .background_SZIJT_::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: inherit;
+    background-image: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(0 0 0 / 0.55));
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    opacity: var(--tile-colour-opacity, 0.5);
+    pointer-events: none;
+}
+#app-mount .wrapper_7NOr2f .background_SZIJT_ > * {
+    position: relative;
+}
