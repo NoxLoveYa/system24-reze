@@ -6,7 +6,7 @@ My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, 
 - optional Windows Acrylic/Mica backdrop behind the window (off by default)
 - see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar and emoji list
 - the same blurred wallpaper behind Settings and other modals
-- status shown as a thin bar under the avatar instead of a corner chip, and the speaking ring on call tiles turned into the same kind of bar
+- status shown as a thin bar under the avatar instead of a corner chip
 - ease-out curves on every theme transition
 - a green accent (`#619643`) with no colour change when you hover a panel
 - JetBrains Mono Nerd Font

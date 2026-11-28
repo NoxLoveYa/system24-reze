@@ -427,10 +427,9 @@ body {
 #app-mount .panels_pog62O [class*="actionButtons"] :is(button, [role="button"]):hover {
     background: oklch(54% 0 0 / 0.2) !important;
 }
-/* speaking indicator: thin bar along the bottom of the tile / avatar (like the presence bar) instead of the full ring */
-#app-mount .border_7NOr2f[style*="inset"] {
-    box-shadow: inset 0 -2px 0 0 var(--online) !important;
-}
+
+/* speaking indicator: full 2px ring in the online colour (like Discord's) */
+#app-mount .border_7NOr2f[style*="inset"],
 #app-mount [class*="avatarSpeaking"] {
-    box-shadow: inset 0 -2px 0 0 var(--online) !important;
+    box-shadow: inset 0 0 0 2px var(--online) !important;
 }
