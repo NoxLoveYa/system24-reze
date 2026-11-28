@@ -82,7 +82,7 @@ With window transparency on, the window can't be resized by dragging its edges, 
 
 - **The wallpaper isn't in this repo.** The artwork is by Vale茶花, and the script downloads the preview clip from wallpaperengine.space on each computer. If that link stops working, put any animated WebP or image in the themes folder as `reze-bg-anim.webp`, or change `--background-image-url`.
 - **Discord class names change.** Several fixes target Discord's own classes (for example `.searchBar_i16Ad0`). After a big Discord update, some of them may stop working and need new names.
-- **Performance:** the animated wallpaper redraws the blurred panels 24 times a second. If Discord feels slow, use the still image or set `--panel-blur: off`.
+- **Performance:** the animated wallpaper is a 1920×1080, 24 fps WebP (about 27 MB). Discord decodes it on the CPU and redraws the blurred panels every frame. If Discord feels slow, use the still image, set `--panel-blur: off`, or make a smaller loop by changing `scale=1920:1080` to `scale=960:-2` in `scripts/setup.ps1`.
 
 ## Credits
 

@@ -37,8 +37,8 @@ try {
     Invoke-WebRequest $videoUrl -OutFile $mp4 -UseBasicParsing
 
     $webp = Join-Path $ThemesDir "reze-bg-anim.webp"
-    Write-Host "Converting to animated WebP (takes a minute)..."
-    & ffmpeg -hide_banner -loglevel error -y -i $mp4 -vf "fps=24,scale=960:-2:flags=lanczos" -an `
+    Write-Host "Converting to a 1080p animated WebP (takes a few minutes)..."
+    & ffmpeg -hide_banner -loglevel error -y -i $mp4 -vf "fps=24,scale=1920:1080:flags=lanczos" -an `
         -c:v libwebp_anim -lossless 0 -q:v 60 -compression_level 4 -loop 0 $webp
     if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $webp" }
     Write-Host ("Wallpaper saved: {0} ({1:N1} MB)" -f $webp, ((Get-Item $webp).Length / 1MB))
