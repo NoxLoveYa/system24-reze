@@ -1,0 +1,77 @@
+# system24-reze
+
+My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, customised with:
+
+- a dimmed, animated Reze wallpaper behind everything (15% over black, like my SpoTUI `reze_cozy` theme)
+- see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar and emoji list
+- the same blurred wallpaper behind Settings and other modals
+- status shown as a ring around the avatar instead of a corner chip
+- ease-out curves on every theme transition
+- a green accent (`#619643`) with no colour change when you hover a panel
+- JetBrains Mono Nerd Font
+
+It's made for **Vencord** on **Windows** (tested on Discord Canary).
+
+## Setup on a new computer
+
+You need:
+
+- [Vencord](https://vencord.dev) installed in Discord
+- [JetBrains Mono Nerd Font](https://www.nerdfonts.com/font-downloads) installed (otherwise Discord falls back to its own font)
+- `ffmpeg` on your PATH, to build the wallpaper: `winget install Gyan.FFmpeg`, then open a new terminal
+
+Then:
+
+1. Clone the repo:
+
+   ```powershell
+   git clone https://github.com/NoxLoveYa/system24-reze.git
+   cd system24-reze
+   ```
+
+2. Run the setup script. It copies the theme into Vencord's themes folder, downloads the wallpaper clip and converts it to an animated WebP next to it:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+   ```
+
+3. In Discord, open **Settings → Vencord → Themes** and turn on **system24-reze**.
+
+4. Turn off anything that would load system24 twice:
+   - **Online Themes** tab: remove `https://refact0r.github.io/system24/build/system24.css` if it's there. The theme file already imports it.
+   - **QuickCSS**: if it holds an older copy of these settings, empty it, or turn off **Enable Custom CSS**.
+
+5. Press **Ctrl+R** to reload Discord.
+
+### Script options
+
+| Option | What it does |
+|---|---|
+| `-ThemesDir <path>` | Use another Vencord themes folder (default `%APPDATA%\Vencord\themes`, also used by Discord Canary/PTB) |
+| `-SkipWallpaper` | Only copy the theme file, for example after pulling an update |
+| `-Still` | Also save a still `reze-bg.jpg`, for a lighter non-animated background |
+
+## Customising
+
+Everything is in `system24-reze.theme.css`. Edit the copy in your themes folder for quick tests, or edit the repo copy and run the script with `-SkipWallpaper` to install it.
+
+| What | Where |
+|---|---|
+| Accent colour | `--accent-1` … `--accent-5` |
+| Wallpaper brightness | the two `rgb(0 0 0 / 0.85)` values: higher = darker (0.85 shows the wallpaper at 15%) |
+| Blur strength | `--blur-amount` (`--panel-blur: off` removes it) |
+| Still instead of animated | `--background-image-url: url('vencord:///themes/reze-bg.jpg')` after running the script with `-Still` |
+| Hover highlight on panels | `--border-hover`: raise the `0%` in the `color-mix` to bring the accent back |
+| Font | `--font` and `--code-font` |
+| Status ring thickness | the `border: 2px` in the status ring rule |
+
+## Notes
+
+- **The wallpaper isn't in this repo.** The artwork is by Vale茶花, and the script downloads the preview clip from wallpaperengine.space on each computer. If that link stops working, put any animated WebP or image in the themes folder as `reze-bg-anim.webp`, or change `--background-image-url`.
+- **Discord class names change.** Several fixes target Discord's own classes (for example `.searchBar_i16Ad0`). After a big Discord update, some of them may stop working and need new names.
+- **Performance:** the animated wallpaper redraws the blurred panels 24 times a second. If Discord feels slow, use the still image or set `--panel-blur: off`.
+
+## Credits
+
+- [system24](https://github.com/refact0r/system24) and [midnight](https://github.com/refact0r/midnight-discord) by refact0r
+- Wallpaper art: "Reze under cherry blossoms" by Vale茶花

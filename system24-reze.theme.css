@@ -1,0 +1,386 @@
+/**
+ * @name system24-reze
+ * @description system24 with a dimmed animated Reze wallpaper, frosted panels, square status rings and ease-out motion.
+ * @author NoxLoveYa
+ * @version 1.0.0
+ * @source https://github.com/NoxLoveYa/system24-reze
+ * @website https://github.com/refact0r/system24
+*/
+/* based on system24 by refact0r (https://github.com/refact0r/system24). needs the wallpaper from scripts/setup.ps1 in the Vencord themes folder. */
+/* import theme modules */
+@import url('https://refact0r.github.io/system24/build/system24.css');
+
+body {
+    /* font, change to '' for default discord font */
+    --font: 'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono';
+    --code-font: 'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono';
+    font-weight: 300; /* text font weight. 300 is light, 400 is normal. DOES NOT AFFECT BOLD TEXT */
+    letter-spacing: -0.05ch; /* decreases letter spacing for better readability. recommended on monospace fonts.*/
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 2px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+    --border-hover-transition: 0.2s var(--ease-out); /* transition for borders when hovered */
+
+    /* animation/transition options */
+    --animations: off; /* off: disable animations/transitions, on: enable animations/transitions */
+    --list-item-transition: 0.2s var(--ease-out); /* transition for list items */
+    --dms-icon-svg-transition: 0.4s var(--ease-out); /* transition for the dms icon */
+
+    /* top bar options */
+    --top-bar-height: var(--gap); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
+    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
+    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
+
+    /* window controls */
+    --custom-window-controls: off; /* off: default window controls, on: custom window controls */
+    --window-control-size: 14px; /* size of custom window controls */
+
+    /* dms button options */
+    --custom-dms-icon: off; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
+    --dms-icon-svg-url: url(''); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+    --custom-dms-background: off; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
+    --dms-background-image-url: url(''); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2)); /* fixed color/gradient (css background property) */
+
+    /* background image options */
+    --background-image: on; /* off: no background image, on: enable background image (must set url variable below) */
+    --background-image-url: url('vencord:///themes/reze-bg-anim.webp'); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: on; /* off: no changes, on: remove some elements for better transparency */
+    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: on; /* off: no changes, on: blur the background of panels */
+    --blur-amount: 5px; /* amount of blur */
+    --bg-floating: rgb(0 0 0 / 0.65); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* other options */
+    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+
+    /* unrounding options */
+    --unrounding: on; /* off: default, on: remove rounded corners from panels */
+    --round-pfp: off; /* off: square profile pictures, on: rounded profile pictures (Discord default) */
+    --remove-pfp-decor: off; /* off: default, on: remove profile picture decorations */
+
+    /* styling options */
+    --custom-spotify-bar: on; /* off: default, on: custom text-like spotify progress bar */
+    --ascii-titles: on; /* off: default, on: use ascii font for titles at the start of a channel */
+    --ascii-loader: system24; /* off: default, system24: use system24 ascii loader, cats: use cats loader */
+
+    /* panel labels */
+    --panel-labels: on; /* off: default, on: add labels to panels */
+    --label-color: var(--text-muted); /* color of labels */
+    --label-font-weight: 500; /* font weight of labels */
+    --label-hover-color: color-mix(in oklch, var(--accent-2) 0%, var(--label-color)); /* label colour on hover: accent at 0% = no change */
+}
+
+/* color options */
+:root {
+    --colors: on; /* off: discord default colors, on: midnight custom colors */
+
+    /* text colors */
+    --text-0: oklch(19% 0 0); /* text on colored elements */
+    --text-1: oklch(95% 0 0); /* other normally white text */
+    --text-2: oklch(85% 0 0); /* headings and important text */
+    --text-3: oklch(75% 0 0); /* normal text */
+    --text-4: oklch(60% 0 0); /* icon buttons and channels */
+    --text-5: oklch(40% 0 0); /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: oklch(31% 0 0); /* dark buttons when clicked */
+    --bg-2: oklch(27% 0 0); /* dark buttons */
+    --bg-3: oklch(23% 0 0 / 0.85); /* spacing, secondary elements */
+    --bg-4: oklch(19% 0 0 / 0); /* main background color: clear, panels only blur the wallpaper */
+    --hover: oklch(54% 0 0 / 0.1); /* channels and buttons when hovered */
+    --active: oklch(54% 0 0 / 0.2); /* channels and buttons when clicked or selected */
+    --active-2: oklch(54% 0 0 / 0.3); /* extra state for transparent buttons */
+    --message-hover: var(--hover); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: oklch(70% 0.128 135.5); /* links and other accent text */
+    --accent-2: #619643; /* small accent elements (profile theme colour) */
+    --accent-3: oklch(57% 0.128 135.5); /* accent buttons */
+    --accent-4: oklch(52% 0.128 135.5); /* accent buttons when hovered */
+    --accent-5: oklch(47% 0.128 135.5); /* accent buttons when clicked */
+    --accent-new: var(--red-2); /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: var(--green-2); /* change to #40a258 for default */
+    --dnd: var(--red-2); /* change to #d83a41 for default */
+    --idle: var(--yellow-2); /* change to #cc954c for default */
+    --streaming: var(--purple-2); /* change to ##9147ff for default */
+    --offline: var(--text-4); /* change to #82838b for default offline color */
+
+    /* border colors */
+    --border-light: var(--hover); /* general light border color */
+    --border: var(--active); /* general normal border color */
+    --border-hover: color-mix(in oklch, var(--accent-2) 0%, var(--border)); /* hover border: accent mixed in at 0% = no visible change. raise 0% to bring the accent back */
+    --button-border: hsl(220, 0%, 100%, 0.1); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: oklch(75% 0.13 0);
+    --red-2: oklch(70% 0.13 0);
+    --red-3: oklch(65% 0.13 0);
+    --red-4: oklch(60% 0.13 0);
+    --red-5: oklch(55% 0.13 0);
+
+    --green-1: oklch(75% 0.12 170);
+    --green-2: oklch(70% 0.12 170);
+    --green-3: oklch(65% 0.12 170);
+    --green-4: oklch(60% 0.12 170);
+    --green-5: oklch(55% 0.12 160);
+
+    --blue-1: oklch(75% 0.11 215);
+    --blue-2: oklch(70% 0.11 215);
+    --blue-3: oklch(65% 0.11 215);
+    --blue-4: oklch(60% 0.11 215);
+    --blue-5: oklch(55% 0.11 215);
+
+    --yellow-1: oklch(80% 0.12 90);
+    --yellow-2: oklch(75% 0.12 90);
+    --yellow-3: oklch(70% 0.12 90);
+    --yellow-4: oklch(65% 0.12 90);
+    --yellow-5: oklch(60% 0.12 90);
+
+    --purple-1: oklch(75% 0.12 310);
+    --purple-2: oklch(70% 0.12 310);
+    --purple-3: oklch(65% 0.12 310);
+    --purple-4: oklch(60% 0.12 310);
+    --purple-5: oklch(55% 0.12 310);
+}
+
+/* frosted panels: one translucent layer per panel, inner layers cleared so they don't stack into black */
+:root {
+    --frost: transparent; /* no extra tint: the wallpaper is already dimmed to 15% */
+}
+/* things drawn on top of chat still need a solid background now that --bg-4 is clear */
+#app-mount {
+    --modal-background: oklch(19% 0 0 / 0.95) !important;
+    --modal-footer-background: oklch(19% 0 0 / 0.95) !important;
+    --user-profile-overlay-background: oklch(19% 0 0 / 0.95) !important;
+}
+#app-mount .guilds_pog62O /* nav */,
+#app-mount .panels_pog62O /* user */,
+#app-mount .channelTextArea_z_gUBg /* input */ {
+    background: var(--frost) !important;
+}
+/* clear the solid backgrounds of the wrappers inside them; keep buttons, pills, badges, icons, avatars and nameplates */
+#app-mount :is(.guilds_pog62O, .panels_pog62O, .channelTextArea_z_gUBg) :is(div, section, nav, ul, form, aside):not(
+    [role="button"], [role="switch"], [class*="pill" i], [class*="badge" i], [class*="icon" i], [class*="avatar" i],
+    [class*="childWrapper" i], [class*="folder" i], [class*="unread" i], [class*="mask" i], [class*="status" i],
+    [class*="nameplate" i], [class*="banner" i], [class*="progress" i], [class*="slider" i], [class*="tooltip" i],
+    [class*="selected" i], [class*="autocomplete" i], .autocomplete_rg6La1 *
+) {
+    background-color: transparent !important;
+}
+/* panel labels (nav, user, chat, input...): solid box so the border line doesn't run through the text */
+#app-mount .guilds_pog62O::after,
+#app-mount .panels_pog62O::after,
+#app-mount .sidebarList_pog62O::after,
+#app-mount .subtitleContainer_z_gUBg::after,
+#app-mount .messagesWrapper_8AE1Qq::after,
+#app-mount .channelTextArea_z_gUBg::after,
+#app-mount .content_z_gUBg > .membersWrap_86es0b::after,
+#app-mount .container_86es0b::after,
+#app-mount .container_zrUwGA > .container_ybUK7Z::after,
+#app-mount .peopleColumn_zrUwGA::after,
+#app-mount .nowPlayingColumn_zrUwGA::after,
+#app-mount .container_FrbQJp > .container_ybUK7Z::after,
+#app-mount .callContainer_hbKzX7::after {
+    background-color: rgb(0 0 0 / 0.9) !important;
+    z-index: 101 !important;
+}
+/* the layers BEHIND these panels (their parent containers) were also dark, stacking under the panel tint */
+#app-mount .sidebar_pog62O /* server list + channel list + user panel group */,
+#app-mount .form_z_gUBg /* chat bar container */,
+#app-mount .channelBottomBarArea_z_gUBg,
+#app-mount :is(div, section, nav, form):has(> .panels_pog62O, > .guilds_pog62O, > .channelTextArea_z_gUBg) {
+    background-color: transparent !important;
+}
+/* wallpaper like SpoTUI: 15% over pure black, slight saturate/contrast lift (SpoTUI rich 100) */
+#app-mount .bg_Fd0FEH {
+    background: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.85)), var(--background-image-url) center / cover !important;
+    filter: saturate(1.1) contrast(1.04);
+}
+/* server list: Discord paints it with the app-frame colour (system24: --bg-3, 85% dark) */
+#app-mount {
+    --app-frame-background: transparent !important;
+    --background-gradient-app-frame: transparent !important;
+}
+#app-mount .wrapper_5dqHTG,
+#app-mount .tree_5dqHTG,
+#app-mount .scroller_5dqHTG {
+    background: transparent !important;
+}
+#app-mount .bottomRailNotifCenterButton_5dqHTG::before,
+#app-mount .sidebar_pog62O::after {
+    background: transparent !important;
+}
+
+/* top-bar search box: Discord paints it with --input-background-default (system24: --bg-3, 85% dark). faint see-through grey instead */
+#app-mount .searchBar_i16Ad0 {
+    background: oklch(54% 0 0 / 0.08) !important;
+}
+/* ease-out everywhere: same durations, but motion starts fast and settles gently */
+body {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* "ease-out-quint": natural deceleration */
+}
+/* transitions the theme hardcodes instead of using the variables above: only the curve changes, durations stay */
+#app-mount .vc-switch-container,
+#app-mount .vc-switch-container .vc-switch-slider > svg > path,
+#app-mount .vc-switch-container .vc-switch-slider rect[fill='white'],
+#app-mount .switchIndicator_9AraPt,
+#app-mount .switchIndicator_9AraPt .thumb_9AraPt > rect,
+#app-mount .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] .childWrapper_JJ-hgR::before,
+#app-mount .trailing_3zSH5d,
+#app-mount .radioIndicator_oJuRbG {
+    transition-timing-function: var(--ease-out) !important;
+}
+/* settings + other modals: same dimmed wallpaper as the main window, instead of the blurred chat behind them */
+#app-mount .container_dvN-MP {
+    background: #000 !important;
+    backdrop-filter: none !important;
+    isolation: isolate;
+}
+/* the wallpaper sits on its own layer so it can be blurred like behind the other panels */
+#app-mount .container_dvN-MP::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--blur-amount) * -2);
+    z-index: -1;
+    background: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.85)), var(--background-image-url) center / cover;
+    filter: blur(var(--blur-amount)) saturate(1.1) contrast(1.04);
+    clip-path: inset(calc(var(--blur-amount) * 2));
+    pointer-events: none;
+}
+/* user panel buttons (camera, screen share, activities, soundboard...): faint see-through grey instead of solid dark */
+#app-mount .panels_pog62O {
+    --frost-btn: oklch(54% 0 0 / 0.1);
+    --frost-btn-hover: oklch(54% 0 0 / 0.2);
+    --frost-btn-active: oklch(54% 0 0 / 0.3);
+    --bg-2: var(--frost-btn);
+    --bg-1: var(--frost-btn-active);
+    --control-secondary-background-default: var(--frost-btn);
+    --control-secondary-background-hover: var(--frost-btn-hover);
+    --control-secondary-background-active: var(--frost-btn-active);
+    --redesign-button-secondary-background: var(--frost-btn);
+    --redesign-button-secondary-hover-background: var(--frost-btn-hover);
+    --redesign-button-secondary-pressed-background: var(--frost-btn-active);
+    --button-secondary-background: var(--frost-btn);
+    --button-secondary-background-hover: var(--frost-btn-hover);
+    --button-secondary-background-active: var(--frost-btn-active);
+    --background-mod-subtle: var(--frost-btn);
+    --background-mod-normal: var(--frost-btn-hover);
+    --background-mod-strong: var(--frost-btn-active);
+}
+/* status (online / idle / dnd / offline / streaming): ring around the avatar instead of the corner chip */
+#app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy > g > rect)::after,
+#app-mount .container_pfDcF-:has(> .mask_PlwcO5 .status_PlwcO5)::after {
+    inset: 0 !important; /* ring drawn inside the avatar so it never gets clipped by panel edges */
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    border: 2px solid transparent !important;
+    box-sizing: border-box !important;
+    pointer-events: none;
+}
+#app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#45a366'])::after,
+#app-mount .container_pfDcF-:has(> .mask_PlwcO5 .status_PlwcO5[style='background-color: rgb(69, 163, 102);'])::after {
+    border-color: var(--online-2) !important;
+}
+#app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#da3e44'])::after {
+    border-color: var(--dnd-2) !important;
+}
+#app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#ffc04e'])::after {
+    border-color: var(--idle-2) !important;
+}
+#app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#84858d'])::after {
+    border-color: var(--offline-2) !important;
+}
+#app-mount .wrapper_XpIUHy:has(> .svg_XpIUHy rect[fill='#9147ff'])::after {
+    border-color: var(--streaming-2) !important;
+}
+/* emoji / mention / command autocomplete above the input: darkened + blurred like the other floating panels.
+   the input's own blur moves to a ::before layer: an element with backdrop-filter stops its children from blurring what's behind it */
+#app-mount .channelTextArea_z_gUBg {
+    backdrop-filter: none !important;
+    isolation: isolate;
+}
+#app-mount .channelTextArea_z_gUBg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: var(--panel-backdrop-filter);
+    pointer-events: none;
+}
+#app-mount .autocomplete_rg6La1:is(.autocomplete_rg6La1, #x0) {
+    background: rgb(0 0 0 / 0.85) !important;
+    backdrop-filter: blur(var(--blur-amount)) !important;
+}
+/* voice/stream call controls (mic, camera, share, activities, soundboard, more): frosted groups + see-through buttons */
+#app-mount .buttonSection_9bvEB0 {
+    background: rgb(0 0 0 / 0.5) !important;
+    backdrop-filter: blur(var(--blur-amount)) !important;
+    --frost-btn: oklch(54% 0 0 / 0.1);
+    --frost-btn-hover: oklch(54% 0 0 / 0.2);
+    --frost-btn-active: oklch(54% 0 0 / 0.3);
+    --bg-2: var(--frost-btn);
+    --bg-1: var(--frost-btn-active);
+    --control-secondary-background-default: var(--frost-btn);
+    --control-secondary-background-hover: var(--frost-btn-hover);
+    --control-secondary-background-active: var(--frost-btn-active);
+    --redesign-button-secondary-background: var(--frost-btn);
+    --redesign-button-secondary-hover-background: var(--frost-btn-hover);
+    --redesign-button-secondary-pressed-background: var(--frost-btn-active);
+    --button-secondary-background: var(--frost-btn);
+    --button-secondary-background-hover: var(--frost-btn-hover);
+    --button-secondary-background-active: var(--frost-btn-active);
+    --background-surface-high: var(--frost-btn);
+    --background-surface-higher: var(--frost-btn-hover);
+    --background-mod-subtle: var(--frost-btn);
+    --background-mod-normal: var(--frost-btn-hover);
+    --background-mod-strong: var(--frost-btn-active);
+}
+/* chips drawn over video/stream tiles (name, "1080p 30FPS", status icons): frosted instead of solid */
+#app-mount {
+    --control-overlay-secondary-background-default: rgb(0 0 0 / 0.45) !important;
+    --control-overlay-secondary-background-hover: rgb(0 0 0 / 0.6) !important;
+    --control-overlay-secondary-background-active: rgb(0 0 0 / 0.7) !important;
+}
+#app-mount .overlayTitle_7NOr2f,
+#app-mount .experimentOverlayTitle_7NOr2f,
+#app-mount .status_7NOr2f {
+    backdrop-filter: blur(var(--blur-amount));
+}
+/* autocomplete rows: keep Discord's own hover / keyboard-selected highlight, in the theme's greys */
+#app-mount .autocomplete_rg6La1 {
+    --interactive-background-hover: var(--hover);
+    --interactive-background-active: var(--active);
+    --interactive-background-selected: var(--active);
+    --background-mod-subtle: var(--hover);
+    --background-mod-normal: var(--active);
+    --background-mod-strong: var(--active-2);
+    --background-surface-high: transparent;
+    --background-surface-higher: transparent;
+    --background-base-lowest: transparent;
+}
+/* message hover bar (quick reactions, reply, edit, more): frosted like the call controls */
+#app-mount .popover_DpHsW6.popover_DpHsW6 {
+    background: rgb(0 0 0 / 0.45) !important;
+    backdrop-filter: blur(var(--blur-amount)) !important;
+    box-shadow: none !important;
+    --interactive-background-hover: oklch(54% 0 0 / 0.2);
+    --interactive-background-active: oklch(54% 0 0 / 0.3);
+}
