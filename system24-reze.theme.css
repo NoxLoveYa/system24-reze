@@ -410,7 +410,11 @@ body {
 /* acrylic pass: the last solid blocks */
 /* voice/video call area (was pure black) */
 #app-mount .callContainer_hbKzX7 {
-    background: rgb(0 0 0 / 0.35) !important;
+    background: transparent !important; /* same as the other panels: wallpaper shows through, panel blur only */
+    backdrop-filter: var(--panel-backdrop-filter);
+}
+#app-mount .wrapper_hbKzX7 {
+    background: transparent !important;
 }
 /* the call view's inner layers paint solid black too (Discord's --black and a few #000 surfaces) */
 #app-mount .callContainer_hbKzX7 :is(.surface_ByIQUt, .root_rTsZa_, .wrapper_rfWwnu, .wrapper_SIG2n8, .participants_BzZ9Uo, .scroller_TDs_DU, .rowContainer_tcT0Iw) {
@@ -579,4 +583,30 @@ body {
     --redesign-button-secondary-background: oklch(54% 0 0 / 0.1) !important;
     --redesign-button-secondary-hover-background: oklch(54% 0 0 / 0.2) !important;
     --redesign-button-secondary-pressed-background: oklch(54% 0 0 / 0.3) !important;
+}
+/* "vc" panel label: the call box clips everything outside it (overflow: hidden), which cut the label in half.
+   the label moves to the call wrapper around it, which doesn't clip */
+#app-mount .callContainer_hbKzX7::after {
+    display: none !important;
+}
+#app-mount .wrapper_hbKzX7:has(> .callContainer_hbKzX7, .callContainer_hbKzX7) {
+    overflow: visible !important;
+}
+#app-mount .wrapper_hbKzX7::after {
+    content: 'vc';
+    display: block;
+    position: absolute;
+    top: -10px;
+    left: 8px;
+    padding: 0 4px;
+    z-index: 101;
+    font-size: 16px;
+    font-weight: var(--label-font-weight);
+    color: var(--label-color);
+    background-color: rgb(10 10 10 / 0.85);
+    transition: color var(--border-hover-transition);
+    pointer-events: none;
+}
+#app-mount .wrapper_hbKzX7:hover::after {
+    color: var(--label-hover-color);
 }
