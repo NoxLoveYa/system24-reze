@@ -5,14 +5,12 @@
 #   -Wallpaper <name>   reze (default, used by the theme), miku, or all
 #   -ThemesDir <path>   Vencord themes folder (default: %APPDATA%\Vencord\themes)
 #   -SkipWallpaper      only copy the theme file
-#   -Still              also make a still JPG (<name>-bg.jpg) from the first frame
 
 param(
     [ValidateSet("miku", "reze", "all")]
     [string]$Wallpaper = "reze",
     [string]$ThemesDir = "$env:APPDATA\Vencord\themes",
-    [switch]$SkipWallpaper,
-    [switch]$Still
+    [switch]$SkipWallpaper
 )
 
 $ErrorActionPreference = "Stop"
@@ -73,12 +71,11 @@ foreach ($name in $names) {
         if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $webp" }
         Write-Host ("Wallpaper saved: {0} ({1:N1} MB)" -f $webp, ((Get-Item $webp).Length / 1MB))
 
-        if ($Still) {
-            $jpg = Join-Path $ThemesDir "$name-bg.jpg"
-            & ffmpeg -hide_banner -loglevel error -y -i $clip -frames:v 1 -q:v 3 $jpg
-            if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $jpg" }
-            Write-Host "Still saved: $jpg"
-        }
+        # still image (the theme uses it by default: the animated loop can make Discord's window flash black)
+        $jpg = Join-Path $ThemesDir "$name-bg.jpg"
+        & ffmpeg -hide_banner -loglevel error -y -i $clip -frames:v 1 -vf "scale=$($src.Scale):flags=lanczos" -q:v 3 $jpg
+        if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to make $jpg" }
+        Write-Host "Still saved: $jpg"
     }
     finally {
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue

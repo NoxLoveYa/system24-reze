@@ -51,7 +51,8 @@ body {
 
     /* background image options */
     --background-image: on; /* off: no background image, on: enable background image (must set url variable below) */
-    --background-image-url: url('vencord:///themes/reze-bg-anim.webp'); /* Reze (scripts/setup.ps1 -Wallpaper reze) */
+    --background-image-url: url('vencord:///themes/reze-bg.jpg'); /* Reze still. the animated loop (reze-bg-anim.webp) made the window flash black */
+    /* --background-image-url: url('vencord:///themes/reze-bg-anim.webp'); */ /* Reze animated (scripts/setup.ps1 -Wallpaper reze) */
     /* --background-image-url: url('vencord:///themes/miku-bg-anim.webp'); */ /* Miku lakeside stars, same as SpoTUI miku_cozy (scripts/setup.ps1) */
 
     /* transparency/blur options */
