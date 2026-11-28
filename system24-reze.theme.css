@@ -494,11 +494,13 @@ body {
     background-color: rgb(0 0 0 / 0.6) !important;
     backdrop-filter: blur(var(--blur-amount));
 }
-/* call tiles of people without video: Discord fills them with the user's profile colour (inline style).
-   replaced by the frosted look; video and stream tiles still show their picture on top */
-#app-mount .wrapper_7NOr2f :is(.videoWrapper_7NOr2f, div[style*="background"]:not([class*="avatar" i]):not([class*="status" i])) {
-    background: oklch(54% 0 0 / 0.08) !important;
-}
+
+/* call tiles of people without video: keep the user's profile colour, but see-through and blurred like the panels.
+   the colour layer is an empty div with an inline background, so fading it doesn't fade the avatar */
 #app-mount .wrapper_7NOr2f .videoWrapper_7NOr2f {
+    background: transparent !important;
     backdrop-filter: blur(var(--blur-amount));
+}
+#app-mount .wrapper_7NOr2f div[style*="background"]:empty {
+    opacity: var(--tile-colour-opacity, 0.35);
 }
