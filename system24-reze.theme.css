@@ -454,10 +454,25 @@ body {
     --background-mod-subtle: var(--frost-card);
     --background-mod-normal: var(--frost-card-hover);
 }
-/* emoji / sticker / GIF picker category headers ("Frequently Used", server names): frosted strip with a hairline, not a grey band.
-   still a bit dark + blurred so emojis scrolling under the sticky header stay hidden */
-#app-mount :is(.sectionContainer_-SUGNi, .categoryHeader_3dKq9h) {
-    background: rgb(0 0 0 / 0.35) !important;
+
+/* emoji / sticker / GIF picker: no grey layers inside it, only the picker's own black + blur.
+   Discord paints the category headers and list from several surface colours, so all of them are cleared here */
+#app-mount :is(.contentWrapper_58b0l2, .autocomplete_rg6La1) {
+    --bg-3: transparent;
+    --bg-2: oklch(54% 0 0 / 0.1);
+    --background-base-low: transparent;
+    --background-base-lower: transparent;
+    --background-base-lowest: transparent;
+    --background-surface-high: transparent;
+    --background-surface-higher: transparent;
+    --background-surface-highest: transparent;
+    --background-secondary: transparent;
+    --background-tertiary: transparent;
+}
+/* category headers ("Frequently Used", server names): same black as the picker, blurred so emojis scrolling under them stay hidden */
+#app-mount :is(.sectionContainer_-SUGNi, .categoryHeader_3dKq9h),
+#app-mount .contentWrapper_58b0l2 :is([class*="sectionContainer"], [class*="categoryHeader"], [class*="header_"][class*="wrapper"]) {
+    background: rgb(0 0 0 / 0.55) !important;
     backdrop-filter: blur(var(--blur-amount)) !important;
-    box-shadow: inset 0 -1px 0 var(--border-light);
+    box-shadow: none !important;
 }
