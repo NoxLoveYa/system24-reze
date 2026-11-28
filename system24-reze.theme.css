@@ -433,3 +433,24 @@ body {
 #app-mount [class*="avatarSpeaking"] {
     box-shadow: inset 0 0 0 2px var(--online) !important;
 }
+/* friends page + Active Now column: clear panels like the rest, activity cards as faint see-through grey */
+#app-mount :is(.container_zrUwGA, .tabBody_zrUwGA, .peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA, .container_zrUwGA > .container_ybUK7Z) {
+    background: transparent !important;
+    --background-gradient-chat: transparent;
+}
+#app-mount :is(.peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA) {
+    --frost-card: oklch(54% 0 0 / 0.08);
+    --frost-card-hover: oklch(54% 0 0 / 0.15);
+    --bg-3: var(--frost-card);
+    --bg-2: var(--frost-card-hover);
+    --background-surface-high: var(--frost-card);
+    --background-surface-higher: var(--frost-card-hover);
+    --background-surface-highest: var(--frost-card-hover);
+    --background-base-low: transparent;
+    --background-base-lower: transparent;
+    --background-base-lowest: transparent;
+    --card-background-default: var(--frost-card);
+    --card-secondary-bg: var(--frost-card);
+    --background-mod-subtle: var(--frost-card);
+    --background-mod-normal: var(--frost-card-hover);
+}

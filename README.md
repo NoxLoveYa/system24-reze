@@ -4,7 +4,7 @@ My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, 
 
 - a dimmed, animated Reze wallpaper behind everything (12% over black, close to my SpoTUI `reze_cozy` theme)
 - optional Windows Acrylic/Mica backdrop behind the window (off by default)
-- see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar and emoji list
+- see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar, emoji list, friends page and Active Now
 - the same blurred wallpaper behind Settings and other modals
 - status shown as a thin bar under the avatar instead of a corner chip
 - ease-out curves on every theme transition
