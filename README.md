@@ -2,10 +2,11 @@
 
 My Discord theme: [system24](https://github.com/refact0r/system24) by refact0r, customised with:
 
-- a dimmed, animated Reze wallpaper behind everything (15% over black, like my SpoTUI `reze_cozy` theme)
+- a dimmed, animated Reze wallpaper behind everything (12% over black, close to my SpoTUI `reze_cozy` theme)
+- optional Windows Acrylic/Mica backdrop behind the window (off by default)
 - see-through panels with a light blur, including the server list, user panel, input, search, call controls, message hover bar and emoji list
 - the same blurred wallpaper behind Settings and other modals
-- status shown as a thin bar under the avatar instead of a corner chip
+- status shown as a thin bar under the avatar instead of a corner chip, and the speaking ring on call tiles turned into the same kind of bar
 - ease-out curves on every theme transition
 - a green accent (`#619643`) with no colour change when you hover a panel
 - JetBrains Mono Nerd Font
@@ -58,12 +59,23 @@ Everything is in `system24-reze.theme.css`. Edit the copy in your themes folder 
 | What | Where |
 |---|---|
 | Accent colour | `--accent-1` … `--accent-5` |
-| Wallpaper brightness | the two `rgb(0 0 0 / 0.85)` values: higher = darker (0.85 shows the wallpaper at 15%) |
+| Wallpaper strength | `--wallpaper-opacity` (main window) and the `rgb(0 0 0 / 0.85)` layer in the modal rule (Settings and dialogs) |
+| Acrylic / Mica backdrop | `--mica-tint`: solid `rgb(0 0 0)` hides it, `rgb(0 0 0 / 0.75)` shows it darkened. Needs the steps in **Acrylic / Mica** below |
 | Blur strength | `--blur-amount` (`--panel-blur: off` removes it) |
 | Still instead of animated | `--background-image-url: url('vencord:///themes/reze-bg.jpg')` after running the script with `-Still` |
 | Hover highlight on panels | `--border-hover`: raise the `0%` in the `color-mix` to bring the accent back |
 | Font | `--font` and `--code-font` |
 | Status bar thickness | the `height: 2px` in the status bar rule |
+
+## Acrylic / Mica (optional)
+
+The theme can show Windows' Acrylic or Mica backdrop behind the window. It's off by default (`--mica-tint: rgb(0 0 0)`).
+
+1. In **Vencord Settings**, set **Background Material** to Acrylic or Mica, and turn on **Enable window transparency**. Without transparency, the window stays a flat grey and no CSS can change that.
+2. Fully quit Discord from the tray icon and start it again.
+3. Set `--mica-tint` to a see-through black, for example `rgb(0 0 0 / 0.75)`. Lower the alpha to see more of the backdrop.
+
+With window transparency on, the window can't be resized by dragging its edges, and Windows' open/close animations for Discord stop. The backdrop only shows while the window is focused.
 
 ## Notes
 

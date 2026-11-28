@@ -2,7 +2,7 @@
  * @name system24-reze
  * @description system24 with a dimmed animated Reze wallpaper, frosted panels, square status rings and ease-out motion.
  * @author NoxLoveYa
- * @version 1.0.0
+ * @version 1.1.0
  * @source https://github.com/NoxLoveYa/system24-reze
  * @website https://github.com/refact0r/system24
 */
@@ -198,7 +198,7 @@ body {
 #app-mount .nowPlayingColumn_zrUwGA::after,
 #app-mount .container_FrbQJp > .container_ybUK7Z::after,
 #app-mount .callContainer_hbKzX7::after {
-    background-color: rgb(0 0 0 / 0.9) !important;
+    background-color: rgb(10 10 10 / 0.85) !important;
     z-index: 101 !important;
 }
 /* the layers BEHIND these panels (their parent containers) were also dark, stacking under the panel tint */
@@ -208,10 +208,33 @@ body {
 #app-mount :is(div, section, nav, form):has(> .panels_pog62O, > .guilds_pog62O, > .channelTextArea_z_gUBg) {
     background-color: transparent !important;
 }
-/* wallpaper like SpoTUI: 15% over pure black, slight saturate/contrast lift (SpoTUI rich 100) */
+/* Mica / Acrylic (Vencord > Background Material): every page layer down to the window is cleared so Windows' backdrop shows.
+   the base layer adds a dark tint for readability, the Reze loop sits on top at low opacity (like SpoTUI).
+   layer list from Discord-Mica (github.com/PL7963/Discord-Mica), checked against current Discord Canary class names */
+html, body, #app-mount,
+#app-mount .appMount_gEkNtR,
+#app-mount .app_QbT-Jy,
+#app-mount .layer_Fd0FEH.baseLayer_Fd0FEH,
 #app-mount .bg_Fd0FEH {
-    background: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.85)), var(--background-image-url) center / cover !important;
+    background-color: transparent !important;
+}
+body {
+    --mica-tint: rgb(0 0 0); /* solid black: hides the Acrylic backdrop. lower the alpha (e.g. rgb(0 0 0 / 0.75)) to show it again */
+    --wallpaper-opacity: 0.12; /* Reze loop on top of the backdrop. 0 = backdrop only */
+}
+#app-mount .bg_Fd0FEH {
+    background: var(--mica-tint) !important;
+    overflow: hidden;
+    isolation: isolate;
+}
+#app-mount .bg_Fd0FEH::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--background-image-url) center / cover;
+    opacity: var(--wallpaper-opacity);
     filter: saturate(1.1) contrast(1.04);
+    pointer-events: none;
 }
 /* server list: Discord paints it with the app-frame colour (system24: --bg-3, 85% dark) */
 #app-mount {
@@ -382,4 +405,32 @@ body {
     box-shadow: none !important;
     --interactive-background-hover: oklch(54% 0 0 / 0.2);
     --interactive-background-active: oklch(54% 0 0 / 0.3);
+}
+/* acrylic pass: the last solid blocks */
+/* voice/video call area (was pure black) */
+#app-mount .callContainer_hbKzX7 {
+    background: rgb(0 0 0 / 0.35) !important;
+}
+/* the call view's inner layers paint solid black too (Discord's --black and a few #000 surfaces) */
+#app-mount .callContainer_hbKzX7 :is(.surface_ByIQUt, .root_rTsZa_, .wrapper_rfWwnu, .wrapper_SIG2n8, .participants_BzZ9Uo, .scroller_TDs_DU, .rowContainer_tcT0Iw) {
+    background: transparent !important;
+}
+/* "Find or start a conversation" box at the top of the DM list */
+#app-mount .searchBar_u88IQl .searchBarComponent_u88IQl,
+#app-mount .searchBarComponent_u88IQl {
+    background: oklch(54% 0 0 / 0.1) !important;
+}
+/* camera / screen share / activities / soundboard buttons under "Voice Connected" */
+#app-mount .panels_pog62O [class*="actionButtons"] :is(button, [role="button"]) {
+    background: oklch(54% 0 0 / 0.1) !important;
+}
+#app-mount .panels_pog62O [class*="actionButtons"] :is(button, [role="button"]):hover {
+    background: oklch(54% 0 0 / 0.2) !important;
+}
+/* speaking indicator: thin bar along the bottom of the tile / avatar (like the presence bar) instead of the full ring */
+#app-mount .border_7NOr2f[style*="inset"] {
+    box-shadow: inset 0 -2px 0 0 var(--online) !important;
+}
+#app-mount [class*="avatarSpeaking"] {
+    box-shadow: inset 0 -2px 0 0 var(--online) !important;
 }
