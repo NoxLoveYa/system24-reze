@@ -51,7 +51,8 @@ body {
 
     /* background image options */
     --background-image: on; /* off: no background image, on: enable background image (must set url variable below) */
-    --background-image-url: url('vencord:///themes/reze-bg.jpg'); /* Reze still. the animated loop (reze-bg-anim.webp) made the window flash black */
+    --background-image-url: url('vencord:///themes/reze-alt-bg.jpg'); /* Reze alt still (frame of the SpoTUI reze_cozy_alt video). animated loops made the window flash black */
+    /* --background-image-url: url('vencord:///themes/reze-bg.jpg'); */ /* Reze still (cherry blossoms) */
     /* --background-image-url: url('vencord:///themes/reze-bg-anim.webp'); */ /* Reze animated (scripts/setup.ps1 -Wallpaper reze) */
     /* --background-image-url: url('vencord:///themes/miku-bg-anim.webp'); */ /* Miku lakeside stars, same as SpoTUI miku_cozy (scripts/setup.ps1) */
 
@@ -106,11 +107,11 @@ body {
     --message-hover: var(--hover); /* messages when hovered */
 
     /* accent colors */
-    --accent-1: oklch(70% 0.128 135.5); /* links and other accent text */
-    --accent-2: #619643; /* small accent elements (profile theme colour) */
-    --accent-3: oklch(57% 0.128 135.5); /* accent buttons */
-    --accent-4: oklch(52% 0.128 135.5); /* accent buttons when hovered */
-    --accent-5: oklch(47% 0.128 135.5); /* accent buttons when clicked */
+    --accent-1: oklch(86% 0.16 84); /* links and other accent text */
+    --accent-2: #ffc83d; /* small accent elements (profile theme colour) */
+    --accent-3: oklch(82% 0.16 84); /* accent buttons */
+    --accent-4: oklch(77% 0.16 84); /* accent buttons when hovered */
+    --accent-5: oklch(72% 0.16 84); /* accent buttons when clicked */
     --accent-new: var(--red-2); /* stuff that's normally red like mute/deafen buttons */
     --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
     --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
